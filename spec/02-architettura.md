@@ -12,9 +12,14 @@ flowchart TD
   VAL --> SIG[Quant Strategy Engine]
   VAL --> FORE[Forecast Service: Kronos / Chronos-2]
   VAL --> ANA[Agentic Analysis: Qwen/vLLM]
+  NEWS[RSS/APIs: BCE, Fed, Eurostat, GDELT] --> NORM[News Intelligence: dedup + sentiment + relevance]
+  NORM --> STORE
+  NORM --> DEC[System 1: action classification]
   FORE --> SIG
-  ANA --> PRO[Typed proposal + Critic]
-  SIG --> PRO
+  FORE --> DEC
+  SIG --> DEC
+  ANA --> DEC
+  DEC --> PRO[Typed proposal + Critic]
   PRO --> RISK[Risk Engine: deterministic, fail-closed]
   RISK --> EXEC[Execution Service / outbox]
   EXEC --> BA[BrokerAdapter]
@@ -47,6 +52,7 @@ Il primo rilascio può includere solo **Strategy/Market + Critic + Operations**,
 - **Python** per pipeline dati, strategie, forecast, simulazione e rischio; FastAPI / Pydantic per schema e API.
 - **vLLM + Qwen su Thor** per il livello agentico, inferenza su richiesta. Modello/config/versione e context length pin; limiti di concorrenza per non saturare la memoria unificata.
 - **Forecast Service** con container Python/PyTorch aarch64 distinto, API uniforme e tempi operativi batch settimanali; accelerazione GPU da misurare.
+- **News Intelligence Engine** per fonti RSS/API licenziate, deduplica eventi, sentiment multilingue e macro-eventi; produce **news features point-in-time** per System 1, mai ordini. Vedi [spec News Intelligence](./13-news-intelligence-e-sentiment.md).
 - **PostgreSQL** per ledger transazionale, eventi, proposte e versioni. **Parquet** per dati di ricerca storici; **InfluxDB** per metriche/serie temporali; **Grafana** per lettura.
 - **Prometheus** per exporter e **Loki** facoltativo per logs; **Langfuse** per tracce agentiche previa rimozione di dati sensibili.
 - **Docker Compose** sull'host per MVP; **Kafka non fa parte dell'architettura** ed è stato rimosso dalle configurazioni legacy.
