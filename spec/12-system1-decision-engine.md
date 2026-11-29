@@ -6,13 +6,13 @@
 
 ## Obiettivo
 
-Costruire un *decision layer* intermedio fra modelli di mercato (`Kronos`, `Chronos-2`, `JEPA MarketStateEngine`, indicatori, costi e stato del portafoglio) e la generazione di una `TradeProposal`. È un problema diverso dal *prevedere il prezzo*: decidere se cambiare la **posizione corrente**, considerando alternative e costo di non agire.
+Costruire un *decision layer* intermedio fra modelli di mercato (`Kronos`, `Chronos-2`, `JEPA MarketStateEngine`, **News Intelligence Engine**, indicatori, costi e stato del portafoglio) e la generazione di una `TradeProposal`. È un problema diverso dal *prevedere il prezzo*: decidere se cambiare la **posizione corrente**, considerando alternative e costo di non agire.
 
 La pipeline è:
 
 ```mermaid
 flowchart TD
-  A[TSFM + JEPA + signals + broker/portfolio] --> B[Point-in-time SignalSnapshot]
+  A[TSFM + JEPA + validated news features + signals + portfolio] --> B[Point-in-time SignalSnapshot]
   B --> C[Action Mask: position and session state]
   C --> D[System 1 / Baseline classifier]
   D -->|clear admissible candidate| E[Typed TradeProposal]
@@ -44,6 +44,7 @@ Le azioni sono **stato-dipendenti**, non semplicemente etichette di sentiment:
 - `features`: trend, SMA200 gap, momentum 3m/6m, volatilità, ATR/spread, costi stimati e soglie;
 - `forecasts`: Kronos/Chronos-2, rendimenti ai 5/10/20 giorni e quantili realmente supportati;
 - `market_state`: embedding JEPA *via ref*, regime/volatility probe, OOD flag e versi/capacità di valutazione;
+- `news_features`: relevance/novelty/sentiment/event counts e source quality **solo** da snapshot news point-in-time con `available_at <= signal_as_of`; fonti non disponibili esplicitamente marcate `MISSING`, non imputate come sentiment neutro;
 - `policy_context`: valid actions mask, max allowed exposure, ledger/broker reconciliation freshness (recheck in Risk Engine obbligatorio).
 
 `DecisionRecord`: `strategy_id`, `model_id`, `model_version`, `prompt_version`, `as_of_utc`, `snapshot_id`, `action in BUY/SELL/HOLD`, `raw_model_probabilities`, `calibration_version`, `abstained`, `escalated`, `reason_codes`, `created_at`.
@@ -86,6 +87,8 @@ API System One: https://vllm-sr.ai/docs/system-one/use/api/ ; supporto modelli: 
 ```
 
 **Non aggiungere SELL fra le opzioni quando il portafoglio è FLAT.** Validare input e output, evitare decisioni da testo libero non strutturato. Il valore della risposta in questo esempio è ipotetico e non giustifica un ordine.
+
+**News sentiment non è un ordine:** positiva/negativa è polarità testuale, non rendimento atteso. Includere il percorso **quant-only** come alternativa indipendente, non bloccarlo se il feed news è temporaneamente indisponibile. Per le strategie che dipendono da news incomplete il default è `HOLD`. Vedi [News Intelligence](./13-news-intelligence-e-sentiment.md).
 
 ## Policy per escalation e astensione
 
