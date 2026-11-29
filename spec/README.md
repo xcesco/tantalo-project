@@ -21,6 +21,7 @@ Sistema di ricerca e trading agentico autonomo **con un Risk Engine deterministi
 | Strategie | Buy & Hold, portafoglio statico, SMA200, momentum, forecast, agente completo | Esperimenti |
 | TSFM | Kronos e Chronos-2, poi TimesFM/Moirai come baseline | Esperimenti |
 | JEPA | MarketStateEncoder latente per volatilità, correlazioni e regimi; non sostituisce forecasting o Risk Engine | Ricerca P1/P2 |
+| Messaging | Mosquitto/MQTT per eventi non critici; PostgreSQL outbox/inbox per eventi finanziari; PGMQ opzionale. Kafka escluso | Decisione approvata |
 | Risk | Servizio CPU separato, fail-closed sugli ingressi | Vincolo di architettura |
 | UI | Grafana, 7 dashboard + allarmi | Scelta di indirizzo |
 | Deployment live | Disabilitato finché non soddisfa tutti i gate | Vincolo |
@@ -37,6 +38,7 @@ Sistema di ricerca e trading agentico autonomo **con un Risk Engine deterministi
 8. [Modello dati, API e sicurezza](./08-data-api-e-sicurezza.md)
 9. [Roadmap, test e Definition of Done](./09-roadmap-e-acceptance.md)
 10. [JEPA e stati latenti di mercato](./10-jepa-latent-market-states.md)
+11. [Messaggistica MQTT, PostgreSQL e code opzionali](./11-messaging-e-code-postgresql-mqtt.md)
 
 ## Etichette
 
@@ -47,6 +49,6 @@ Sistema di ricerca e trading agentico autonomo **con un Risk Engine deterministi
 
 ## Relazione con il codice esistente
 
-Il repository ha già `crawler/`, `ccxt/`, `kafka/`, `influxdb/`, `grafana/`, `tantalo-server/` e notebook storici. Non considerare questi componenti pronti per un broker azionario reale: la nuova specifica distingue **AS-IS** (legacy) e **TO-BE** (proposta 2026). Non sono stati verificati test, sicurezza o compatibilità runtime del codice attuale. Tutto ciò che non è realizzato va tracciato come attività nuova.
+Il repository ha `crawler/`, `ccxt/`, `influxdb/`, `grafana/`, `tantalo-server/` e notebook storici. Le vecchie configurazioni Kafka sono state rimosse; lo stack storico e stato semplificato, mentre Mosquitto è già disponibile in `tantalo-server/`. Non considerare questi componenti pronti per un broker azionario reale: la nuova specifica distingue **AS-IS** (legacy) e **TO-BE** (proposta 2026). Non sono stati verificati test, sicurezza o compatibilità runtime del codice attuale. Tutto ciò che non è realizzato va tracciato come attività nuova.
 
 Vedi anche la rassegna in [`../docs/progetti-correlati/`](../docs/progetti-correlati/).
