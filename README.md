@@ -42,6 +42,7 @@ flowchart TD
 - [Studio originario](STUDIO.md)
 - [Crawler](crawler/CRAWLER.md)
 - [Grafana](grafana/GRAFANA.md)
+- [Stack Mosquitto + PostgreSQL opzionale](tantalo-server/README.md)
 
 ## Sicurezza e maturità
 
