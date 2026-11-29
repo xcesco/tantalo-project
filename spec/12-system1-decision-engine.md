@@ -45,6 +45,7 @@ Le azioni sono **stato-dipendenti**, non semplicemente etichette di sentiment:
 - `forecasts`: Kronos/Chronos-2, rendimenti ai 5/10/20 giorni e quantili realmente supportati;
 - `market_state`: embedding JEPA *via ref*, regime/volatility probe, OOD flag e versi/capacità di valutazione;
 - `news_features`: relevance/novelty/sentiment/event counts e source quality **solo** da snapshot news point-in-time con `available_at <= signal_as_of`; fonti non disponibili esplicitamente marcate `MISSING`, non imputate come sentiment neutro;
+- `global_risk_features`: conflitti osservati/previsti, eventi meteorologici/disastri, crisi alimentari, indicatori marittimi e policy sanctions **solo** se temporalmente disponibili e legati ad esposizioni dell'asset; gli indicatori umanitari non sono automaticamente segnali direzionali; vedi [Global Risk Intelligence](./14-global-risk-intelligence.md).
 - `policy_context`: valid actions mask, max allowed exposure, ledger/broker reconciliation freshness (recheck in Risk Engine obbligatorio).
 
 `DecisionRecord`: `strategy_id`, `model_id`, `model_version`, `prompt_version`, `as_of_utc`, `snapshot_id`, `action in BUY/SELL/HOLD`, `raw_model_probabilities`, `calibration_version`, `abstained`, `escalated`, `reason_codes`, `created_at`.
