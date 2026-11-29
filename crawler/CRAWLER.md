@@ -22,27 +22,13 @@ https://github.com/binance-exchange/binance-java-api
 https://github.com/xcesco/binance-java-api
 ```
 
-## Impostazione del progetto
-L'idea di base è avere un crawler che recupera le informazioni dai vari exchange e li passi
-ad un sistema di code, gestito, almeno in questa prima fase del progetto da Kafka.
+## Impostazione del progetto (2026)
 
-Kafka, gestore di stream necessita di un gestore di stato e di un'interfaccia.
+Il crawler acquisisce dati di mercato dai provider e li invia alla pipeline di validazione. **Kafka non è più previsto**.
 
-Il subscriber delle varie code deve essere un gestore della base dati, NoSQL o SQL per il momento
-non è stato deciso. Si riporta di seguito un paio di link considerati utili.
+- **MQTT / Mosquitto**: pubblica eventi e notifiche realtime (topic, timestamp, schema version, correlation ID). Usare credenziali e ACL, e QoS adeguato alla telemetria.
+- **PostgreSQL**: salva snapshot, metadati, proposte e ordini. Per i job affidabili utilizzare `outbox/inbox` con worker; `LISTEN/NOTIFY` può accelerare il risveglio ma non sostituisce una coda persistente.
+- **PGMQ**: eventuale estensione PostgreSQL se servono retry avanzati, visibility timeout e più worker.
+- **InfluxDB**: archiviazione time-series e metriche di mercato; **Grafana**: osservabilità.
 
-Le prove saranno fatte grazie a docker e docker-compose.
-
-```text
-https://kafka.apache.org/
-https://hub.docker.com/r/bitnami/kafka
-https://towardsdatascience.com/overview-of-ui-tools-for-monitoring-and-management-of-apache-kafka-clusters-8c383f897e80
-
-https://hub.docker.com/r/bitnami/kafka
-https://developer.confluent.io/learn/kraft/
-https://github.com/provectus/kafka-ui
-```
-Kafka, UI for Apache Kafka, 
-
-
-## Impostazione del progetto
+Gli ordini non devono viaggiare come messaggi MQTT che, da soli, ne autorizzano l'esecuzione. Fare riferimento alle [specifiche dell'MVP](../spec/README.md) e alla [scelta di messaggistica](../spec/11-messaging-e-code-postgresql-mqtt.md).
