@@ -1,87 +1,40 @@
-# https://github.com/bitnami/bitnami-docker-kafka/issues/265
-# https://www.confluent.io/blog/kafka-listeners-explained/?utm_medium=sem&utm_source=google&utm_campaign=ch.sem_br.nonbrand_tp.prs_tgt.dsa_mt.dsa_rgn.emea_lng.eng_dv.all_con.blog&utm_term=&creative=&device=c&placement=&gclid=CjwKCAiAxP2eBhBiEiwA5puhNf78VpWpXPMO3OQ1_J4qL0d3OGFtbNv8FfKXPVdkCaTDh8gViB_hGxoC4esQAvD_BwE
-version: '3'
+# Legacy monitoring-only stack (Kafka/ZooKeeper removed).
+# Mosquitto is already present in ../tantalo-server/docker-compose.yml
+# PostgreSQL transactional messaging is specified in ../spec/11-messaging-e-code-postgresql-mqtt.md
 services:
-  zookeeper:
-    container_name: tantalo-zookeper
-    image: wurstmeister/zookeeper:3.4.6
-    ports:
-      - "2181:2181"
-    restart: always
-
-  kafka:
-    image: wurstmeister/kafka:2.13-2.8.1
-    container_name: tantalo-kafka
-    ports:
-      - "9092:9092"
-      - "29094:29094"
-    environment:
-      - KAFKA_BROKER_ID=1
-        # For more details see See https://rmoff.net/2018/08/02/kafka-listeners-explained/
-      - KAFKA_LISTENERS=LISTENER_BOB://kafka:29092,LISTENER_FRED://kafka:9092,LISTENER_ALICE://kafka:29094
-      - KAFKA_ADVERTISED_LISTENERS=LISTENER_BOB://kafka:29092,LISTENER_FRED://${EXPOSED_URL}:9092,LISTENER_ALICE://never-gonna-give-you-up:29094
-      - KAFKA_LISTENER_SECURITY_PROTOCOL_MAP=LISTENER_BOB:PLAINTEXT,LISTENER_FRED:PLAINTEXT,LISTENER_ALICE:PLAINTEXT
-      - KAFKA_INTER_BROKER_LISTENER_NAME=LISTENER_BOB
-      - KAFKA_ZOOKEEPER_CONNECT=zookeeper:2181
-      - ALLOW_PLAINTEXT_LISTENER=yes
-      - KAFKA_CREATE_TOPICS=topic1:1:1,topic2:1:1
-      - KAFKA_AUTO_CREATE_TOPICS_ENABLE=true
-      - EXTRA_ARGS= -javaagent:/usr/share/jmx_exporter/jmx_prometheus_javaagent-0.17.2.jar=29101:/usr/share/jmx_exporter/kafka-broker.yaml
-    volumes:
-      - ./kafka:/usr/share/jmx_exporter/
-    #  - ./kafka/scripts:/docker-entrypoint-initdb.d
-    #    - kafka-jmx-volume:/jmx-exporter
-    depends_on:
-      - zookeeper
-    restart: always
-
   influxdb:
-    container_name: tantalo-influxdb
-    image: influxdb:2.6.0
+    container_name: tantalo-phase0-influxdb
+    image: influxdb:2.7.1-alpine
     ports:
-      - "18086:8086"
-    # depends_on:
-    #   - kafka
+      - "127.0.0.1:18086:8086"
     environment:
-      - DOCKER_INFLUXDB_INIT_MODE=setup
-      - DOCKER_INFLUXDB_INIT_USERNAME=admin
-      - DOCKER_INFLUXDB_INIT_PASSWORD=admin1234
-      - DOCKER_INFLUXDB_INIT_ORG=fitness
-      - DOCKER_INFLUXDB_INIT_BUCKET=misure
-      - DOCKER_INFLUXDB_INIT_ADMIN_TOKEN=2abdb6a7-ea6e-4044-a051-5f1a99fed42c
+      DOCKER_INFLUXDB_INIT_MODE: setup
+      DOCKER_INFLUXDB_INIT_USERNAME: ${INFLUX_USER:?Set INFLUX_USER}
+      DOCKER_INFLUXDB_INIT_PASSWORD: ${INFLUX_PASSWORD:?Set INFLUX_PASSWORD}
+      DOCKER_INFLUXDB_INIT_ADMIN_TOKEN: ${INFLUX_TOKEN:?Set INFLUX_TOKEN}
+      DOCKER_INFLUXDB_INIT_ORG: trading
+      DOCKER_INFLUXDB_INIT_BUCKET: misure
     volumes:
-      - ./influxdb/scripts:/docker-entrypoint-initdb.d
-    #      - ./influxdb/influxdb.conf:/etc/influxdb/influxdb.conf
-    restart: always
-
-  kafka-ui:
-    container_name: tantalo-kafka-ui
-    image: provectuslabs/kafka-ui:v0.5.0
-    ports:
-      - "18080:8080"
-    depends_on:
-      - kafka
-    environment:
-      - KAFKA_CLUSTERS_0_NAME=tantalo-cluster
-      - KAFKA_CLUSTERS_0_BOOTSTRAPSERVERS=kafka:29092
-    restart: always
+      - influxdb_data:/var/lib/influxdb2
+    restart: unless-stopped
 
   grafana:
-    container_name: tantalo-grafana
+    container_name: tantalo-phase0-grafana
     image: grafana/grafana:9.3.2
     depends_on:
-      - prometheus
-    volumes:
-      # - grafana-volume:/var/lib/grafana
-      - ./grafana/provisioning/:/etc/grafana/provisioning/
+      - influxdb
     environment:
-      - "GF_SECURITY_ADMIN_USER=admin"
-      - "GF_SECURITY_ADMIN_PASSWORD=admin1234"
-      - "GF_USERS_ALLOW_SIGN_UP=false"
+      GF_SECURITY_ADMIN_USER: admin
+      GF_SECURITY_ADMIN_PASSWORD: ${GRAFANA_ADMIN_PASSWORD:?Set GRAFANA_ADMIN_PASSWORD}
+      GF_USERS_ALLOW_SIGN_UP: "false"
+      INFLUX_TOKEN: ${INFLUX_TOKEN:?Set INFLUX_TOKEN}
     ports:
-      - "13000:3000"
-    restart: always
+      - "127.0.0.1:13000:3000"
+    volumes:
+      - ./grafana/provisioning:/etc/grafana/provisioning:ro
+      - grafana_data:/var/lib/grafana
+    restart: unless-stopped
 
-
-
-
+volumes:
+  influxdb_data:
+  grafana_data:
