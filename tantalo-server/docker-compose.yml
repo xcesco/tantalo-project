@@ -77,3 +77,30 @@ services:
     links:
       - influxdb
     restart: always
+
+  # Optional durable ledger / outbox database. Enable with:
+  #   TANTALO_DB_PASSWORD=<strong-secret> docker compose --profile postgres up -d
+  # PGMQ is not installed by default; evaluate extension separately.
+  postgres:
+    image: postgres:17-alpine
+    container_name: tantalo-postgres
+    profiles:
+      - postgres
+    environment:
+      POSTGRES_DB: tantalo
+      POSTGRES_USER: ${TANTALO_DB_USER:-tantalo}
+      POSTGRES_PASSWORD: ${TANTALO_DB_PASSWORD:-}
+      POSTGRES_INITDB_ARGS: "--auth-host=scram-sha-256"
+    ports:
+      - "127.0.0.1:15432:5432"
+    volumes:
+      - tantalo_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U \"$$POSTGRES_USER\" -d \"$$POSTGRES_DB\""]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    restart: unless-stopped
+
+volumes:
+  tantalo_pgdata:
