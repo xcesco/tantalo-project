@@ -15,6 +15,7 @@ Grafana deve rendere chiaro in pochi secondi se Tantalo è in modalità **SIMULA
 | 05 | Forecast Intelligence | Predictive fan chart p10–p90, forecast vs actual, accuracy per orizzonte, coverage, drift | P0 |
 | 06 | Agent Activity | Proposte, reason codes, critic review, policy reject, trace, prompt/model version, latency | P1 |
 | 07 | System Health | AGX Thor GPU/CPU/RAM/power/thermals, vLLM throughput/TTFT/TPOT, service uptime, DB/broker | P1 |
+| 08 | News Intelligence | Sentiment time-series, eventi deduplicati, copertura fonti, macro calendar, relevance/novelty, data lag, contribuzione alla strategia | P1 |
 
 ## Mockup funzionale (dati illustrativi)
 
@@ -23,6 +24,10 @@ Grafana deve rendere chiaro in pochi secondi se Tantalo è in modalità **SIMULA
 **Strategy Arena**: curve con data di partenza identica, stessa unità valutaria; tabella per strategia/versione con `P&L`, `maxDD`, `turnover`, commissioni, `risk_policy_version`, `sample_size`. Ogni strategia dispone di ledger da 10.000 EUR **indipendente**; attenzione a non sommare come fosse un portafoglio reale da 40.000 EUR.
 
 **Forecast Intelligence**: grafico prezzi OHLC e ribbon probabilistico, markers della data di generazione e della data target; storico dei forecast non retrodatabile; errori valutati per modello, orizzonte e regime. Mostrare `n` di osservazioni e note sul rischio di pretraining leakage.
+
+## News Intelligence — indicatori dedicati
+
+Visualizzare fonti attive (BCE, Fed, Eurostat, GDELT e opzionali), news/eventi distinti, **tasso duplicati**, media publication-to-ingestion lag, ultimi `first_seen_at`, errori e retry, polarità per area/settore, trend di novelty, eventi con `UNKNOWN` e segnali news in conflitto con i prezzi. Grafana non interpreta una headline positiva come ordine BUY. La dashboard confronta **Quant only vs Quant + News vs Quant + News + System 1** su NAV, drawdown e costi, con campioni adeguati. Vedi [spec news](./13-news-intelligence-e-sentiment.md).
 
 ## Data layer
 
