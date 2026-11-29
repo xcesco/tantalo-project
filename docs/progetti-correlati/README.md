@@ -21,4 +21,4 @@
 
 **Non confrontare percentuali di rendimento senza normalizzare orizzonte, benchmark, commissioni, rischio, leva, capitale e regime di mercato.**
 
-Il progetto Tantalo esistente in `xcesco/tantalo-project` ha già crawler, Kafka, InfluxDB, Grafana e sperimentazioni crypto/CCXT. La proposta 2026 in [`../../spec/`](../../spec/) è una possibile evoluzione e non sostituisce retroattivamente quanto già presente.
+Il progetto Tantalo esistente in `xcesco/tantalo-project` ha già crawler, InfluxDB, Grafana, Mosquitto e sperimentazioni crypto/CCXT. Le prove Kafka storiche sono state eliminate dal repository. La proposta 2026 in [`../../spec/`](../../spec/) è una possibile evoluzione e non sostituisce retroattivamente quanto già presente.
