@@ -40,6 +40,12 @@ Ricerca ordinata: `TS-JEPA` o `FI-JEPA` -> probe lineare su volatilità/rischio 
 
 Documentazione completa in [specifica JEPA](./10-jepa-latent-market-states.md) e [rassegna ricerca](../docs/progetti-correlati/jepa-e-stati-di-mercato.md).
 
+## Decision Engine System 1 — segnali → proposta operativa
+
+A valle di TSFM, JEPA e indicatori quantitativi è previsto un componente **System 1** veloce per selezionare `BUY`, `SELL` oppure `HOLD` compatibilmente con stato corrente del portafoglio. Confrontare regole deterministiche, Ridge/XGBoost finanziario e `Decision-2.0-Kai-0.6B`/vLLM Semantic Router System One. Escalation opzionale a Qwen **System 2** su segnali incerti e classificazioni contraddittorie; default `HOLD` in caso di errore o astensione. **Le probabilità System One non rappresentano rendimento o win-rate calibrato**. Ogni proposta resta subordinata al Risk Engine.
+
+Vedi [`12-system1-decision-engine.md`](./12-system1-decision-engine.md) per action mask FLAT/LONG, interfacce, meta-labeling, esempi API, test, criteri NO-GO e benchmark ARM64 su Thor.
+
 ## Agenti LLM
 
 | Agente | Input vincolato | Output strutturato |
