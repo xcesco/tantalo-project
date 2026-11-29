@@ -7,6 +7,7 @@ Ogni fase ha un **gate**: in assenza delle prove richieste si resta nella fase p
 | Fase | Priorità | Deliverable | Definition of Done |
 |---|---|---|---|
 | M0 — Fondamenta | P0 | repo, convenzioni, modello dati, threat model, secrets | Nessuna credenziale in chiaro, ambiente riproducibile, lint/CI |
+| M0b — Messaggistica | P0 | Mosquitto pub/sub e Postgres outbox/inbox; archiviazione componenti Kafka | Nessun container Kafka, eventi ordine recuperabili al riavvio, nessun doppio ordine |
 | M1 — Market data | P0 | acquisizione OHLCV, snapshots point-in-time, controlli qualità | Dataset/hash/versioni, test su gap/split/dividendi/timezone |
 | M2 — Backtesting | P0 | simulatore event-driven, ledger, costi | Test senza look-ahead, fill solo dopo segnale, reconciliations |
 | M3 — Baselines | P0 | cash, buy&hold, 60/40, SMA200, momentum | Report comparabile e rerun deterministico |
@@ -23,6 +24,7 @@ Ogni fase ha un **gate**: in assenza delle prove richieste si resta nella fase p
 
 1. `P0` Threat model, segregazione degli accessi e rotazione dei secrets legacy.
 2. `P0` Modello dati PostgreSQL ledger append-only + migrations.
+2a. `P0` PostgreSQL transactional outbox/inbox e Mosquitto; PGMQ solo se richiesto da prove e carichi.
 3. `P0` Dataset manager OHLCV/ISIN/exchange/timezone + data_snapshot hash.
 4. `P0` Event-driven backtester + accounting commissioni/spread/slippage/partial fills.
 5. `P0` Baseline cash, buy-and-hold, 60/40, SMA200 e momentum.
@@ -46,6 +48,8 @@ Ogni fase ha un **gate**: in assenza delle prove richieste si resta nella fase p
 - [ ] Simulatore non acquista quote frazionarie quando il contratto/broker non le supporta.
 - [ ] Commissioni, spread e FX sono applicati a ogni fill secondo regole versionate.
 - [ ] `client_order_id` persistito; crash/retry non generano ordini duplicati.
+- [ ] Nessun ordine viene perso se Mosquitto è offline: stato transazionale in PostgreSQL e worker con resume.
+- [ ] Nessun servizio o dashboard Kafka in fase 0 o nello stack di riferimento.
 - [ ] Cancellazione pendente + fill concorrente non producono ledger incoerente.
 - [ ] Ordini broker sconosciuti o cash mismatch attivano freeze.
 
