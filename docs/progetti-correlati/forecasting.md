@@ -8,8 +8,13 @@
 | Chronos-2 (Amazon) | https://github.com/amazon-science/chronos-forecasting | Forecast probabilistico e quantili |
 | TimesFM (Google) | https://github.com/google-research/timesfm | Baseline TSFM generalista; **controllare licenza dei pesi di ogni versione** |
 | Moirai 2 (Salesforce) | https://github.com/SalesforceAIResearch/uni2ts | Modello generalista alternativo |
+| XGBoost / regressione Ridge | Implementazione locale | Baseline supervisionata semplice su feature OHLCV, trend e volatilità |
 | No-change / random walk | Implementazione locale | Baseline: prezzo futuro invariato |
 | SMA200 / momentum | Implementazione locale | Baseline strategica non-ML |
+
+## Ramo separato: previsione in spazio latente JEPA
+
+Gli approcci **TS-JEPA, Fin-JEPA, MC-JEPA** non equivalgono a forecast probabilistici di prezzo. L'obiettivo principale può essere una rappresentazione latente del **regime di mercato**, della volatilità o della struttura del rischio, da usare come filtro. Per studi, fonti, limiti e protocolli di validazione vedere [JEPA e stati latenti di mercato](./jepa-e-stati-di-mercato.md) e [specifica JEPA](../../spec/10-jepa-latent-market-states.md).
 
 ## Evidenza negativa da considerare
 
