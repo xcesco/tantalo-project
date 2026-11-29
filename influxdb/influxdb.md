@@ -10,7 +10,6 @@ https://medium.com/coinograph/storing-and-processing-billions-of-cryptocurrency-
 Sembra essere un integratore di sistema. Da valutare se usarlo al posto di una app scritta ad hoc
 per farlo
 ```shell
-https://www.influxdata.com/blog/getting-started-apache-kafka-influxdb/
 https://hub.docker.com/_/influxdb
 ```
 
