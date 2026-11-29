@@ -16,6 +16,7 @@ Grafana deve rendere chiaro in pochi secondi se Tantalo è in modalità **SIMULA
 | 06 | Agent Activity | Proposte, reason codes, critic review, policy reject, trace, prompt/model version, latency | P1 |
 | 07 | System Health | AGX Thor GPU/CPU/RAM/power/thermals, vLLM throughput/TTFT/TPOT, service uptime, DB/broker | P1 |
 | 08 | News Intelligence | Sentiment time-series, eventi deduplicati, copertura fonti, macro calendar, relevance/novelty, data lag, contribuzione alla strategia | P1 |
+| 09 | Global Risk Intelligence | Geografia eventi segnalati/curati/previsti, crisi alimentari, disastri, rotte shipping, fonte, ritardi e rischio di contaminazione | P1/P2 |
 
 ## Mockup funzionale (dati illustrativi)
 
@@ -28,6 +29,10 @@ Grafana deve rendere chiaro in pochi secondi se Tantalo è in modalità **SIMULA
 ## News Intelligence — indicatori dedicati
 
 Visualizzare fonti attive (BCE, Fed, Eurostat, GDELT e opzionali), news/eventi distinti, **tasso duplicati**, media publication-to-ingestion lag, ultimi `first_seen_at`, errori e retry, polarità per area/settore, trend di novelty, eventi con `UNKNOWN` e segnali news in conflitto con i prezzi. Grafana non interpreta una headline positiva come ordine BUY. La dashboard confronta **Quant only vs Quant + News vs Quant + News + System 1** su NAV, drawdown e costi, con campioni adeguati. Vedi [spec news](./13-news-intelligence-e-sentiment.md).
+
+## Global Risk Intelligence — pannelli di scenario
+
+Per conflitti, disastri, carestie e perturbazioni economiche aggiungere una vista geografica con tipizzazione `REPORTED/CURATED/FORECAST`, time-series di severità **non commensurabili** senza unità, latenza di ingestione, qualità delle fonti, indicatori IPC/FEWS e PortWatch, e benchmark finanziario con e senza tali feature. Nessun “risk score mondiale” arbitrario guida ordini automaticamente. Vedi [spec Global Risk](./14-global-risk-intelligence.md).
 
 ## Data layer
 
