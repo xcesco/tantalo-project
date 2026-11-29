@@ -20,6 +20,7 @@ Sistema di ricerca e trading agentico autonomo **con un Risk Engine deterministi
 | Broker | IBKR paper, API/TWS o Gateway | Da verificare su ARM64 e conto |
 | Strategie | Buy & Hold, portafoglio statico, SMA200, momentum, forecast, agente completo | Esperimenti |
 | TSFM | Kronos e Chronos-2, poi TimesFM/Moirai come baseline | Esperimenti |
+| JEPA | MarketStateEncoder latente per volatilità, correlazioni e regimi; non sostituisce forecasting o Risk Engine | Ricerca P1/P2 |
 | Risk | Servizio CPU separato, fail-closed sugli ingressi | Vincolo di architettura |
 | UI | Grafana, 7 dashboard + allarmi | Scelta di indirizzo |
 | Deployment live | Disabilitato finché non soddisfa tutti i gate | Vincolo |
@@ -35,6 +36,7 @@ Sistema di ricerca e trading agentico autonomo **con un Risk Engine deterministi
 7. [Grafana e osservabilità](./07-monitoraggio-grafana.md)
 8. [Modello dati, API e sicurezza](./08-data-api-e-sicurezza.md)
 9. [Roadmap, test e Definition of Done](./09-roadmap-e-acceptance.md)
+10. [JEPA e stati latenti di mercato](./10-jepa-latent-market-states.md)
 
 ## Etichette
 
