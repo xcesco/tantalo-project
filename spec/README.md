@@ -23,6 +23,7 @@ Sistema di ricerca e trading agentico autonomo **con un Risk Engine deterministi
 | JEPA | MarketStateEncoder latente per volatilità, correlazioni e regimi; non sostituisce forecasting o Risk Engine | Ricerca P1/P2 |
 | System 1 | Decision Engine BUY/SELL/HOLD dai segnali; regole/XGBoost vs Decision-2.0-Kai; escalation System 2 | Ricerca P1/P2 |
 | News Intelligence | BCE/Fed/GDELT/Eurostat; dedup, rilevanza, sentiment, macro-eventi e news features | Ricerca P1/P2 |
+| Global Risk Intelligence | Conflitti, previsioni VIEWS, carestie, disastri, migrazioni e shock shipping tramite fonti strutturate | Ricerca P1/P2 |
 | Messaging | Mosquitto/MQTT per eventi non critici; PostgreSQL outbox/inbox per eventi finanziari; PGMQ opzionale. Kafka escluso | Decisione approvata |
 | Risk | Servizio CPU separato, fail-closed sugli ingressi | Vincolo di architettura |
 | UI | Grafana, 7 dashboard + allarmi | Scelta di indirizzo |
@@ -43,6 +44,7 @@ Sistema di ricerca e trading agentico autonomo **con un Risk Engine deterministi
 11. [Messaggistica MQTT, PostgreSQL e code opzionali](./11-messaging-e-code-postgresql-mqtt.md)
 12. [System 1 Decision Engine — segnali a BUY/SELL/HOLD](./12-system1-decision-engine.md)
 13. [News Intelligence Engine e analisi del sentiment](./13-news-intelligence-e-sentiment.md)
+14. [Global Risk Intelligence — geopolitica, carestie e disastri](./14-global-risk-intelligence.md)
 
 ## Etichette
 
