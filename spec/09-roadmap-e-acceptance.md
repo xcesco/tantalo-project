@@ -15,6 +15,7 @@ Ogni fase ha un **gate**: in assenza delle prove richieste si resta nella fase p
 | M5 — Monitoring | P0 | Grafana Command Center, Risk, Arena, Forecast | Dati reali/synthetic etichettati; alert end-to-end |
 | M6 — Forecast | P1 | Kronos, Chronos-2, naive, scoring | Previsioni append-only, valutazioni post target, leak audit |
 | M6a — JEPA MarketState Lab | P1/P2 | MarketStateEncoder, probe e baseline; confronto su dati out-of-sample | Niente promozione senza miglioramento di rischio o P&L netto vs baseline semplici |
+| M6c — Decision System 1 | P1/P2 | Action mask, meta-labeling, Ridge/XGBoost, Decision Kai e optional escalation System 2 | BUY/SELL/HOLD testati vs regole, zero ordini non ammissibili |
 | M7 — Agentic | P1 | Qwen/vLLM, market/strategy/critic/ops | Structured outputs, no broker credentials, test prompt injection |
 | M8 — IBKR Paper | P1 | broker adapter, Gateway, open orders/fills/reconcile | Nessun doppio ordine, ledger uguale broker, 90 sedute senza incidenti critici |
 | M9 — Forward validation | P1 | paper 6–12+ mesi e challenger frozen | Report indipendente di alpha netto, rischio, incidenti, limiti statistici |
@@ -38,7 +39,8 @@ Ogni fase ha un **gate**: in assenza delle prove richieste si resta nella fase p
 13. `P1` Strategy Arena e report mensile con P&L netto e statistiche.
 14. `P1` Stress & chaos tests: lost ACK, retry, crash, quote stale, news injection.
 15. `P2` JEPA MarketStateEngine con encoder temporale, probe lineare, drift e confronto filtro volatilità classico.
-16. `P2` Multiple-ETF universe, regime models, advanced news fusion e self-improvement governato.
+16. `P2` Decision Engine System 1: action mask, ridge/XGBoost baseline, Decision-2.0-Kai, escalation a Qwen e Grafana Decision Intelligence.
+17. `P2` Multiple-ETF universe, regime models, advanced news fusion e self-improvement governato.
 
 ## Test di accettazione MUST
 
