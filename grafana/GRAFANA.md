@@ -29,10 +29,12 @@ docker run -d
 npm install --global http-server
 http-server grafana/data/
 
-## Come configurare Kafka, Prometeus e Grafana
-Serve al monitoraggio di Kafka
+## Monitoraggio di Tantalo (2026)
 
-https://levelup.gitconnected.com/kafka-primer-for-docker-how-to-setup-kafka-start-messaging-and-monitor-broker-metrics-in-docker-b4e018e205d1
-https://www.metricfire.com/blog/kafka-monitoring/
+Grafana visualizza equity, drawdown, risk decisions, strategie, forecast, salute di AGX Thor e stato dei servizi. Il trasporto applicativo fa uso di **Mosquitto/MQTT** per eventi e telemetria; **PostgreSQL** è la sorgente autoritativa per ordini, fill, ledger e audit.
 
-https://github.com/rohsin47/kafka-docker-kubernetes/tree/main/docker
+- [Specifica monitoraggio Grafana](../spec/07-monitoraggio-grafana.md)
+- [Specifica messaggistica](../spec/11-messaging-e-code-postgresql-mqtt.md)
+- [Dashboard e riferimenti](../docs/progetti-correlati/dashboard-grafana.md)
+
+**Non** usare la presenza di un evento MQTT come conferma dell'esecuzione di un ordine. Grafana deve accedere in sola lettura ai dati finanziari; alert di sicurezza e freeze operativi sono implementati dal Risk Engine indipendente.
