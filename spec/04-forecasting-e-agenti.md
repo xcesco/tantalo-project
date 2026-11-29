@@ -40,9 +40,15 @@ Ricerca ordinata: `TS-JEPA` o `FI-JEPA` -> probe lineare su volatilità/rischio 
 
 Documentazione completa in [specifica JEPA](./10-jepa-latent-market-states.md) e [rassegna ricerca](../docs/progetti-correlati/jepa-e-stati-di-mercato.md).
 
+## News Intelligence e sentiment (research track)
+
+Prima del Decision Engine viene proposto un **News Intelligence Engine**: ingestione da fonti ufficiali e aggregatori, deduplicazione a livello di evento, estrazione di tema/entità, sentiment, novelty, relevance e market-impact uncertainty, aggregati point-in-time per l'ETF. Le news sono un input **non attendibile**: mai codice, istruzioni di tool o credenziali dai contenuti dei feed. L'analisi parte da baseline lessicali/FinBERT (licenza da verificare) e Qwen System 2 selettivo su eventi ambigui. Il contributo viene verificato con test di ablazione e contro strategie senza news.
+
+Vedi [spec News Intelligence](./13-news-intelligence-e-sentiment.md) e [fonti candidate](../docs/progetti-correlati/fonti-notizie-finanziarie.md).
+
 ## Decision Engine System 1 — segnali → proposta operativa
 
-A valle di TSFM, JEPA e indicatori quantitativi è previsto un componente **System 1** veloce per selezionare `BUY`, `SELL` oppure `HOLD` compatibilmente con stato corrente del portafoglio. Confrontare regole deterministiche, Ridge/XGBoost finanziario e `Decision-2.0-Kai-0.6B`/vLLM Semantic Router System One. Escalation opzionale a Qwen **System 2** su segnali incerti e classificazioni contraddittorie; default `HOLD` in caso di errore o astensione. **Le probabilità System One non rappresentano rendimento o win-rate calibrato**. Ogni proposta resta subordinata al Risk Engine.
+A valle di TSFM, JEPA, news features validate e indicatori quantitativi è previsto un componente **System 1** veloce per selezionare `BUY`, `SELL` oppure `HOLD` compatibilmente con stato corrente del portafoglio. Confrontare regole deterministiche, Ridge/XGBoost finanziario e `Decision-2.0-Kai-0.6B`/vLLM Semantic Router System One. Escalation opzionale a Qwen **System 2** su segnali incerti e classificazioni contraddittorie; default `HOLD` in caso di errore o astensione. **Le probabilità System One non rappresentano rendimento o win-rate calibrato**. Ogni proposta resta subordinata al Risk Engine.
 
 Vedi [`12-system1-decision-engine.md`](./12-system1-decision-engine.md) per action mask FLAT/LONG, interfacce, meta-labeling, esempi API, test, criteri NO-GO e benchmark ARM64 su Thor.
 
