@@ -4,6 +4,8 @@
 **Ambito:** laboratorio di trading quantitativo/agentico su AGX Thor, principalmente ETF UCITS globali/mercato in EUR, paper trading.  
 **Stato:** ricognizione di fonti verificabili, **non** contratti stipulati, chiavi API attivate o test di connettività dalla macchina Thor.
 
+Per i sistemi specialistici di **conflitti, guerre, carestie, disastri, rischi strutturali e traffico marittimo**, vedere [Fonti globali di geopolitica e crisi](./fonti-crisi-globali-geopolitica.md) e la [specifica Global Risk Intelligence](../../spec/14-global-risk-intelligence.md). Questo catalogo resta focalizzato su comunicati economici e news finanziarie.
+
 ## Criteri di selezione
 
 1. **Point-in-time**: fonte, `published_at`, `first_seen_at`, `ingested_at`, `available_at`, `event_at` (ove pertinente) verificabili. Il timestamp del publisher può essere inesatto, retrodatato o revisionato; ai fini del backtest conservare sempre la **prima osservazione locale**.
