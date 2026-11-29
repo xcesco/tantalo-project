@@ -17,6 +17,11 @@
 - `position_snapshots(account_id, instrument_id, quantity, market_value, as_of, source)`
 - `equity_snapshots(account_id, nav, cash, invested, realized_pnl, unrealized_pnl, as_of)`
 - `incidents(id, severity, code, correlation_id, state, created_at, resolved_at, action_taken)`
+- `news_sources(id, provider, feed_url, license_policy_id, terms_checked_at, quota_per_day, active)`
+- `news_articles(id, source_id, canonical_url, content_hash, title_hash, language, published_at, first_seen_at, ingested_at, available_at, revision_of, event_cluster_id, storage_policy)`
+- `news_event_clusters(id, first_seen_at, topic, related_entities, duplicate_count, provenance_refs)`
+- `news_assessments(id, cluster_id, model_id, model_version, sentiment, novelty, relevance, direction, uncertainty, source_refs, generated_at)`
+- `news_feature_snapshots(id, instrument_id, as_of_utc, data_cutoff, news_source_set, feature_hash, created_at)`
 - `outbox_events(id, kind, payload_ref, correlation_id, status, created_at, lease_until, attempt_count, next_attempt_at)`
 - `inbox_events(id, source_event_id, producer, payload_hash, processed_at, status)`
 
@@ -57,6 +62,10 @@ Il **ledger** è append-only e transazionale, con chiavi univoche per fill ID, c
 | `POST /ops/resume` | Operatore privilegiato | Solo dopo reconcile e revisione |
 
 Nessun servizio esposto direttamente a Internet: accesso via VPN/Tailscale, tunnel SSH o reverse proxy autenticato. Separare le credenziali `paper` e `live`; il deployment `live` deve richiedere config/permessi e revisione distinti.
+
+## Dati e licenze delle notizie
+
+La fonte delle feature è [News Intelligence](./13-news-intelligence-e-sentiment.md): conservare per default **metadati + hash + source refs + feature derivate**, non articoli integrali senza licenza. Distingue `published_at`, `first_seen_at`, `ingested_at` e `available_at`. Identità e timestamp delle notizie sono registrati append-only; in backtest non è possibile utilizzare versioni o notizie entrate in archivio dopo il segnale. Gestire la prompt injection dalle fonti come dato non attendibile, con schema tipizzato e nessun tool broker per news/LLM.
 
 ## Sicurezza: rischio rilevato nel repository AS-IS
 
