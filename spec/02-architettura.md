@@ -6,6 +6,9 @@
 flowchart TD
   MD[Market Data Connectors] --> VAL[Validation / PIT snapshots]
   VAL --> STORE[(PostgreSQL / Parquet)]
+  VAL --> MQTT[MQTT Mosquitto: realtime events / telemetry]
+  STORE --> JOBS[Postgres outbox / inbox workers]
+  JOBS --> MQTT
   VAL --> SIG[Quant Strategy Engine]
   VAL --> FORE[Forecast Service: Kronos / Chronos-2]
   VAL --> ANA[Agentic Analysis: Qwen/vLLM]
@@ -46,7 +49,8 @@ Il primo rilascio può includere solo **Strategy/Market + Critic + Operations**,
 - **Forecast Service** con container Python/PyTorch aarch64 distinto, API uniforme e tempi operativi batch settimanali; accelerazione GPU da misurare.
 - **PostgreSQL** per ledger transazionale, eventi, proposte e versioni. **Parquet** per dati di ricerca storici; **InfluxDB** per metriche/serie temporali; **Grafana** per lettura.
 - **Prometheus** per exporter e **Loki** facoltativo per logs; **Langfuse** per tracce agentiche previa rimozione di dati sensibili.
-- **Docker Compose** sull'host per MVP; evitare Kubernetes e Kafka a meno che serva realmente. Il repo legacy include Kafka/MQTT: riutilizzare solo dopo confronto di complessità e requisiti.
+- **Docker Compose** sull'host per MVP; **Kafka non fa parte dell'architettura** ed è stato rimosso dalle configurazioni legacy.
+- **Mosquitto/MQTT** per pub/sub leggero e telemetria; **PostgreSQL transactional outbox/inbox** per eventi finanziari persistenti, con polling e `LISTEN/NOTIFY` come wake-up opzionale. **PGMQ** estensione valutabile, non dipendenza obbligatoria. Dettagli: [specifica messaggistica](./11-messaging-e-code-postgresql-mqtt.md).
 
 ## Isolamento dei privilegi
 
@@ -72,7 +76,8 @@ Il primo rilascio può includere solo **Strategy/Market + Critic + Operations**,
 - Gateway broker giù: **no nuovi ordini**, stato di connessione critico; non presumere che ordini pendenti siano cancellati.
 - Database/ledger non disponibile: no nuovi ordini; reconcile on recovery.
 - Dati stale: no nuovi acquisti; uscite seguono playbook di emergenza separato.
-- Riavvio: replay idempotente dell'outbox e riconciliazione broker **prima** di processare nuove decisioni.
+- Riavvio: replay idempotente dell'outbox PostgreSQL e riconciliazione broker **prima** di processare nuove decisioni.
+- MQTT non disponibile: si possono accodare e ripubblicare le notifiche; **nessun ordine finanziario dipende dalla consegna MQTT**.
 
 ## Compatibilità ARM64: rischio da risolvere
 
