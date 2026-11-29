@@ -17,6 +17,10 @@
 - `position_snapshots(account_id, instrument_id, quantity, market_value, as_of, source)`
 - `equity_snapshots(account_id, nav, cash, invested, realized_pnl, unrealized_pnl, as_of)`
 - `incidents(id, severity, code, correlation_id, state, created_at, resolved_at, action_taken)`
+- `outbox_events(id, kind, payload_ref, correlation_id, status, created_at, lease_until, attempt_count, next_attempt_at)`
+- `inbox_events(id, source_event_id, producer, payload_hash, processed_at, status)`
+
+Per la messaggistica usare [MQTT e PostgreSQL](./11-messaging-e-code-postgresql-mqtt.md): MQTT solo per notifiche/telemetria, PostgreSQL per outbox/inbox e ordini durevoli; `LISTEN/NOTIFY` come wake-up e PGMQ opzionale, mai Kafka.
 
 Il **ledger** è append-only e transazionale, con chiavi univoche per fill ID, client order ID e proposta. Derivare saldo e posizioni da eventi, confrontare con broker. Per output forecast mantenere versione dello schema e timestamp separati (`event_at`, `available_at`, `ingested_at`). Nessuna cancellazione silenziosa della storia.
 
