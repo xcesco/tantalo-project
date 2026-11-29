@@ -4,6 +4,10 @@
 **Stato:** proposta P1/P2, **paper/shadow only**. La pipeline non possiede credenziali broker e non trasmette ordini.  
 **Fonti candidate:** [rassegna e licenze](../docs/progetti-correlati/fonti-notizie-finanziarie.md).
 
+## Relazione con Global Risk Intelligence
+
+Questa specifica si concentra su **notizie e sentiment finanziario**. Il ramo specializzato per **guerre, carestie, disastri, crisi umanitarie, sanzioni e traffico marittimo** è descritto in [Global Risk Intelligence](./14-global-risk-intelligence.md), con fonti strutturate ACLED/UCDP/VIEWS, FEWS NET/IPC, GDACS, ReliefWeb/HDX, INFORM e IMF PortWatch. I due rami possono condividere collector e normalizzazione, ma **non** confondono notizie mediatiche, eventi codificati e previsioni convalidabili.
+
 ## Obiettivo
 
 Convertire news **temporalmente verificabili** in **features di mercato**, distinte da forecast quantitativi e JEPA, da inserire nel `DecisionSnapshot` del [System 1](./12-system1-decision-engine.md). Non assumere che “headline positivo” produca un rialzo: distinguere **sentiment testuale**, **evento fattuale**, **novità**, **rilevanza per l'investibile**, **orientamento dell'impatto**, **incertezza**, **già prezzato** (proxy stimato) e **orizzonte**.
