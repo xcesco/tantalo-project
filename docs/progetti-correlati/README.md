@@ -9,6 +9,7 @@
 - [Modelli e ricerca sul forecasting](./forecasting.md): Kronos, Chronos-2, TimesFM, Moirai e baseline.
 - [JEPA e stati latenti di mercato](./jepa-e-stati-di-mercato.md): TS-JEPA, ICML 2026, MC-JEPA, Fin-JEPA, limiti empirici e schema sperimentale.
 - [Fonti di notizie finanziarie e macroeconomiche](./fonti-notizie-finanziarie.md): BCE, Fed, GDELT, Eurostat, FRED, Alpha Vantage, IBKR, SEC e licenze.
+- [Fonti globali di geopolitica e crisi](./fonti-crisi-globali-geopolitica.md): guerre (ACLED/UCDP), conflitti previsti (VIEWS), carestie (FEWS NET/IPC), emergenze (GDACS/ReliefWeb/HDX), PortWatch, INFORM.
 - [Dashboard Grafana](./dashboard-grafana.md): riferimenti per osservabilità e monitoraggio.
 
 ## Classificazione delle evidenze
