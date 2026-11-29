@@ -30,6 +30,16 @@ La valutazione preregistrata su futures intraday in https://arxiv.org/abs/2611.1
 - Registrare peak RAM unificata, tempi a freddo/a caldo, latency, throughput, power draw, degrado termico, GPU utilization.
 - Non promettere speedup rispetto a RTX desktop senza benchmark su Thor.
 
+## JEPA e MarketStateEngine (research track)
+
+In parallelo ai forecaster classici è prevista una sperimentazione di **Joint-Embedding Predictive Architecture (JEPA)**: predire rappresentazioni latenti per catturare regimi, volatilità, correlazioni e cambiamenti dello stato di mercato. **JEPA non è un generatore diretto di prezzi futuri**, e un migliore embedding non dimostra un alpha netto.
+
+Interfaccia distinta: `MarketStateEncoder.encode(MarketWindow) -> MarketStateRecord`, con `embedding_ref`, `as_of`, `snapshot_id`, `regime_id` opzionale e `ood_score`. I regimi sono prodotti da probe calibrate e devono prevedere `UNKNOWN` se il modello non è affidabile.
+
+Ricerca ordinata: `TS-JEPA` o `FI-JEPA` -> probe lineare su volatilità/rischio -> test filtro SMA200 vs filtro di volatilità classico -> solo poi modelli cross-sectional `MC-JEPA`. Il Risk Engine rimane indipendente. Includere `XGBoost`, `Ridge`, ATR e feature statistiche come baseline; evitare future factors del training MC-JEPA in inferenza e leakage da pretraining sul test.
+
+Documentazione completa in [specifica JEPA](./10-jepa-latent-market-states.md) e [rassegna ricerca](../docs/progetti-correlati/jepa-e-stati-di-mercato.md).
+
 ## Agenti LLM
 
 | Agente | Input vincolato | Output strutturato |
