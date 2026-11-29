@@ -15,6 +15,9 @@ flowchart TD
   NEWS[RSS/APIs: BCE, Fed, Eurostat, GDELT] --> NORM[News Intelligence: dedup + sentiment + relevance]
   NORM --> STORE
   NORM --> DEC[System 1: action classification]
+  WORLD[GDELT + ACLED/UCDP + VIEWS + IPC/FEWS + GDACS + PortWatch] --> GLOBAL[Global Risk Intelligence]
+  GLOBAL --> STORE
+  GLOBAL --> DEC
   FORE --> SIG
   FORE --> DEC
   SIG --> DEC
@@ -53,6 +56,7 @@ Il primo rilascio può includere solo **Strategy/Market + Critic + Operations**,
 - **vLLM + Qwen su Thor** per il livello agentico, inferenza su richiesta. Modello/config/versione e context length pin; limiti di concorrenza per non saturare la memoria unificata.
 - **Forecast Service** con container Python/PyTorch aarch64 distinto, API uniforme e tempi operativi batch settimanali; accelerazione GPU da misurare.
 - **News Intelligence Engine** per fonti RSS/API licenziate, deduplica eventi, sentiment multilingue e macro-eventi; produce **news features point-in-time** per System 1, mai ordini. Vedi [spec News Intelligence](./13-news-intelligence-e-sentiment.md).
+- **Global Risk Intelligence Engine** per conflitti, carestie, disastri e shock commerciali tramite GDELT, ACLED/UCDP, VIEWS, ReliefWeb, FEWS/IPC, GDACS, INFORM e PortWatch; solo feature osservabili point-in-time, distinte da forecast e news. Vedi [spec Global Risk](./14-global-risk-intelligence.md).
 - **PostgreSQL** per ledger transazionale, eventi, proposte e versioni. **Parquet** per dati di ricerca storici; **InfluxDB** per metriche/serie temporali; **Grafana** per lettura.
 - **Prometheus** per exporter e **Loki** facoltativo per logs; **Langfuse** per tracce agentiche previa rimozione di dati sensibili.
 - **Docker Compose** sull'host per MVP; **Kafka non fa parte dell'architettura** ed è stato rimosso dalle configurazioni legacy.
