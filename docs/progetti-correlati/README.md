@@ -7,6 +7,7 @@
 - [Casi studio e risultati](./casi-studio.md): esperimenti proficui, controversi e negativi.
 - [Framework open source](./framework-open-source.md): componenti riutilizzabili e architetture.
 - [Modelli e ricerca sul forecasting](./forecasting.md): Kronos, Chronos-2, TimesFM, Moirai e baseline.
+- [JEPA e stati latenti di mercato](./jepa-e-stati-di-mercato.md): TS-JEPA, ICML 2026, MC-JEPA, Fin-JEPA, limiti empirici e schema sperimentale.
 - [Dashboard Grafana](./dashboard-grafana.md): riferimenti per osservabilità e monitoraggio.
 
 ## Classificazione delle evidenze
